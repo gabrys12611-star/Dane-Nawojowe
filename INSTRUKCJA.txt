@@ -1,13 +1,17 @@
-Dane Nawojowe 2.1.4 – nawigacja na dole
+Dane Nawojowe 2.1.5 – automatyczne wypełnianie karty przezwojenia
 
-Wypakuj ZIP i wgraj poniższe pliki do głównego katalogu repozytorium:
-index.html, app-214.js, editor-213.js, style-214.css, sw.js.
+Wypakuj ZIP i wgraj do głównego katalogu repozytorium:
+index.html, app-215.js, editor-213.js, style-215.css, sw.js.
 Nadpisz index.html i sw.js. Pozostaw config.js, manifest.json i ikony.
-Nie trzeba wykonywać SQL. Po publikacji odśwież aplikację.
+Nie trzeba wykonywać SQL.
 
-Komputer: wszystkie dostępne moduły na dolnym pasku.
-Telefon i tablet: Pulpit, Silniki, Dodaj, Schematy oraz Więcej.
-Więcej otwiera pozostałe moduły nad paskiem, bez bocznego menu.
-Zachowano wszystkie dotychczasowe funkcje i powiększanie żłobków.
-Testy programowe nawigacji i kreatora przeszły; widoku na fizycznym
-telefonie i w docelowej przeglądarce nie zweryfikowano.
+Wybierz silnik z bazy. Dane znamionowe, nawojowe, łożyska, pary
+drutu i zwojów uzwojenia głównego i rozruchowego oraz uwagi
+pojawią się pod listą. Brakujące dane pozostaną puste.
+Edycja dotyczy tylko karty przezwojenia – nie zmienia bazy silników.
+Pod kartą znajdują się jak dotąd daty, kreator i notatki.
+Zapis zachowuje dane karty oraz rysunek. Istniejące karty zachowują
+swoje zapisane dane; przy zmianie silnika pobierane są dane nowego.
+
+Testy programowe wypełniania, zapisu i kreatora przeszły. Wygląd i
+zapis w docelowej bazie wymagają sprawdzenia po aktualizacji.
