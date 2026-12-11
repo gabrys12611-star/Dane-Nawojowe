@@ -13,26 +13,26 @@ function drawingLanes(d){
   lanes[lane].push(...spans);result[i]=lane;
  });return {result,top:groups.top.length,bottom:groups.bottom.length};
 }
-function decorativeCoilPath(x,xx,y,w,direction){
+function decorativeCoilPath(x,xx,y,w,direction,half=100,depth=65){
  const wrap=direction==='right'&&xx<x?1:direction==='left'&&xx>x?-1:0;
- const end=xx+wrap*w,mid=(x+end)/2,depth=65,half=35;
- const outline='M '+x+' '+(y-half)+' L '+mid+' '+(y-half-depth)+' L '+end+' '+(y-half)+' V '+(y+half)+' L '+mid+' '+(y+half+depth)+' L '+x+' '+(y+half)+' Z';
- return wrap?outline+' M '+(x-wrap*w)+' '+(y-half)+' L '+(mid-wrap*w)+' '+(y-half-depth)+' L '+xx+' '+(y-half)+' V '+(y+half)+' L '+(mid-wrap*w)+' '+(y+half+depth)+' L '+(x-wrap*w)+' '+(y+half)+' Z':outline;
+ const end=xx+wrap*w,mid=(x+end)/2;
+ const shape=(offset)=>'M '+(x+offset)+' '+(y-half)+' L '+(mid+offset)+' '+(y-half-depth)+' L '+(end+offset)+' '+(y-half)+' V '+(y+half)+' L '+(mid+offset)+' '+(y+half+depth)+' L '+(x+offset)+' '+(y+half)+' Z';
+ return shape(0)+(wrap?' '+shape(-wrap*w):'');
 }
 function drawingSVG(data,view='flat',interactive=false){
- const d=normalizeDrawing(data),n=d.slots,round=view==='round',lanes=drawingLanes(d),baseY=Math.max(200,55+lanes.top*12),w=round?480:Math.max(720,n*30+40),h=round?480:Math.max(440,baseY+165+lanes.bottom*12);
+ const d=normalizeDrawing(data),n=d.slots,round=view==='round',lanes=drawingLanes(d),hasOutline=d.marks.some(m=>m.type==='outline'),half=hasOutline?105:35,depth=hasOutline?65:0,baseY=Math.max(hasOutline?200:200,55+lanes.top*12),w=round?480:Math.max(720,n*30+40),h=round?480:Math.max(460,baseY+half+depth+105+lanes.bottom*12);
  const xy=i=>round?[240+145*Math.sin((i-1)*2*Math.PI/n),240-145*Math.cos((i-1)*2*Math.PI/n)]:[20+(i-1)*(w-40)/(n-1),baseY];
  const point=i=>xy(i).map(x=>x.toFixed(2)).join(' ');
  let out='<svg xmlns="http://www.w3.org/2000/svg" class="winding-svg" data-view="'+view+'" viewBox="0 0 '+w+' '+h+'" style="background:white" role="img" aria-label="'+(round?'Przekrój stojana':'Schemat rozwinięty')+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>';
  if(round)out+='<circle cx="240" cy="240" r="177" fill="#e1e7ef" stroke="#64748b"/><circle cx="240" cy="240" r="124" fill="#fff" stroke="#64748b"/>';
- for(let i=1;i<=n;i++){let [x,y]=xy(i),a=(i-1)*2*Math.PI/n,tx=round?240+196*Math.sin(a):x,ty=round?240-196*Math.cos(a)+4:baseY+60;
- out+='<g '+(interactive?'data-slot="'+i+'"':'')+'><rect x="'+(x-(round?Math.min(8,365/n):7))+'" y="'+(y-12)+'" width="'+(round?Math.min(16,730/n):14)+'" height="'+(round?24:48)+'" rx="3" fill="#f2f5fa" stroke="#64748b" '+(round?'transform="rotate('+((i-1)*360/n)+' '+x+' '+y+')"':'')+'/><text x="'+tx+'" y="'+ty+'" fill="#334155" text-anchor="middle" font-size="'+(round&&n>48?8:12)+'">'+i+'</text></g>'}
+ for(let i=1;i<=n;i++){let [x,y]=xy(i),a=(i-1)*2*Math.PI/n,tx=round?240+196*Math.sin(a):x,ty=round?240-196*Math.cos(a)+4:hasOutline?baseY+half+depth+22:baseY+60;
+ out+='<g '+(interactive?'data-slot="'+i+'"':'')+'><rect x="'+(x-(round?Math.min(8,365/n):7))+'" y="'+(y-(round?12:hasOutline?half:12))+'" width="'+(round?Math.min(16,730/n):14)+'" height="'+(round?24:hasOutline?2*half:48)+'" rx="3" fill="#f2f5fa" fill-opacity="'+(hasOutline&&!round?.22:1)+'" stroke="#64748b" '+(round?'transform="rotate('+((i-1)*360/n)+' '+x+' '+y+')"':'')+'/><text x="'+tx+'" y="'+ty+'" fill="#334155" text-anchor="middle" font-size="'+(round&&n>48?8:12)+'">'+i+'</text></g>'}
  d.marks.forEach((m,index)=>{let a=+m.a,b=+m.b;if(!Number.isInteger(a)||a<1||a>n)return;let color=phaseColors[m.phase]||'#334155',[x,y]=xy(a);
  if(m.type==='label'){out+='<text x="'+x+'" y="'+(y-17)+'" fill="'+color+'" font-size="12" font-weight="bold" text-anchor="middle">'+esc(String(m.text||'').slice(0,40))+'</text>';return}
  if(!Number.isInteger(b)||b<1||b>n||a===b)return;let [xx,yy]=xy(b),path;
  if(round)path='M '+point(a)+' Q 240 240 '+point(b);
- else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,w,m.direction||'right');
- else if(m.type==='lower'){let level=baseY+125+(lanes.result[index]||0)*12;path='M '+x+' '+(y+35)+' V '+level+' H '+xx+' V '+(yy+35)}
+ else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,w,m.direction||'right',half,Math.min(depth,Math.abs((xx+((m.direction||'right')==='right'&&xx<x?w:(m.direction==='left'&&xx>x?-w:0)))-x)/2));
+ else if(m.type==='lower'){let level=baseY+half+depth+45+(lanes.result[index]||0)*12;path='M '+x+' '+(y+half)+' V '+level+' H '+xx+' V '+(yy+half)}
  else if(m.type==='line')path='M '+point(a)+' L '+point(b);
  else {let top=m.side==='bottom'?baseY+85+(lanes.result[index]||0)*12:baseY-40-(lanes.result[index]||0)*12;
  const dir=m.direction||'right',crossRight=dir==='right'&&b<a,crossLeft=dir==='left'&&b>a;
