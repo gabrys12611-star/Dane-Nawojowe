@@ -13,15 +13,24 @@ function drawingLanes(d){
   lanes[lane].push(...spans);result[i]=lane;
  });return {result,top:groups.top.length,bottom:groups.bottom.length};
 }
-function decorativeCoilPath(x,xx,y,w,direction,half=100,depth=65){
+// Geometria obrysów: stałe nachylenie, a nie stała wysokość wierzchołków.
+function outlineSpan(a,b,n,direction='right'){
+ let span=b-a;
+ if(direction==='right'&&span<0)span+=n;
+ if(direction==='left'&&span>0)span-=n;
+ return span;
+}
+function decorativeCoilPath(x,xx,y,period,direction,half=105){
  const wrap=direction==='right'&&xx<x?1:direction==='left'&&xx>x?-1:0;
- const end=xx+wrap*w,mid=(x+end)/2;
+ const end=xx+wrap*period,mid=(x+end)/2,depth=Math.abs(end-x)/2;
  const shape=(offset)=>'M '+(x+offset)+' '+(y-half)+' L '+(mid+offset)+' '+(y-half-depth)+' L '+(end+offset)+' '+(y-half)+' V '+(y+half)+' L '+(mid+offset)+' '+(y+half+depth)+' L '+(x+offset)+' '+(y+half)+' Z';
- return shape(0)+(wrap?' '+shape(-wrap*w):'');
+ return shape(0)+(wrap?' '+shape(-wrap*period):'');
 }
 function drawingSVG(data,view='flat',interactive=false){
- const d=normalizeDrawing(data),n=d.slots,round=view==='round',lanes=drawingLanes(d),hasOutline=d.marks.some(m=>m.type==='outline'),half=hasOutline?105:35,depth=hasOutline?65:0,baseY=Math.max(hasOutline?200:200,55+lanes.top*12),w=round?480:Math.max(720,n*30+40),h=round?480:Math.max(460,baseY+half+depth+105+lanes.bottom*12);
- const xy=i=>round?[240+145*Math.sin((i-1)*2*Math.PI/n),240-145*Math.cos((i-1)*2*Math.PI/n)]:[20+(i-1)*(w-40)/(n-1),baseY];
+ const d=normalizeDrawing(data),n=d.slots,round=view==='round',lanes=drawingLanes(d),hasOutline=d.marks.some(m=>m.type==='outline'),half=hasOutline?105:35,w=round?480:Math.max(720,n*30+40),step=(w-40)/(n-1),period=step*n;
+ const depths=d.marks.filter(m=>m.type==='outline'&&Number.isInteger(+m.a)&&Number.isInteger(+m.b)&&+m.a>=1&&+m.a<=n&&+m.b>=1&&+m.b<=n).map(m=>Math.abs(outlineSpan(+m.a,+m.b,n,m.direction||'right'))*step/2);
+ const depth=hasOutline?Math.max(0,...depths):0,baseY=Math.max(200,half+depth+20,55+lanes.top*12),h=round?480:Math.max(460,baseY+half+depth+105+lanes.bottom*12);
+ const xy=i=>round?[240+145*Math.sin((i-1)*2*Math.PI/n),240-145*Math.cos((i-1)*2*Math.PI/n)]:[20+(i-1)*step,baseY];
  const point=i=>xy(i).map(x=>x.toFixed(2)).join(' ');
  let out='<svg xmlns="http://www.w3.org/2000/svg" class="winding-svg" data-view="'+view+'" viewBox="0 0 '+w+' '+h+'" style="background:white" role="img" aria-label="'+(round?'Przekrój stojana':'Schemat rozwinięty')+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>';
  if(round)out+='<circle cx="240" cy="240" r="177" fill="#e1e7ef" stroke="#64748b"/><circle cx="240" cy="240" r="124" fill="#fff" stroke="#64748b"/>';
@@ -31,7 +40,7 @@ function drawingSVG(data,view='flat',interactive=false){
  if(m.type==='label'){out+='<text x="'+x+'" y="'+(y-17)+'" fill="'+color+'" font-size="12" font-weight="bold" text-anchor="middle">'+esc(String(m.text||'').slice(0,40))+'</text>';return}
  if(!Number.isInteger(b)||b<1||b>n||a===b)return;let [xx,yy]=xy(b),path;
  if(round)path='M '+point(a)+' Q 240 240 '+point(b);
- else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,w,m.direction||'right',half,Math.min(depth,Math.abs((xx+((m.direction||'right')==='right'&&xx<x?w:(m.direction==='left'&&xx>x?-w:0)))-x)/2));
+ else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,period,m.direction||'right',half);
  else if(m.type==='lower'){let level=baseY+half+depth+45+(lanes.result[index]||0)*12;path='M '+x+' '+(y+half)+' V '+level+' H '+xx+' V '+(yy+half)}
  else if(m.type==='line')path='M '+point(a)+' L '+point(b);
  else {let top=m.side==='bottom'?baseY+85+(lanes.result[index]||0)*12:baseY-40-(lanes.result[index]||0)*12;
@@ -39,7 +48,7 @@ function drawingSVG(data,view='flat',interactive=false){
  if(crossRight||crossLeft){let exit=crossRight?w-2:2,entry=crossRight?2:w-2;path='M '+x+' '+y+' V '+top+' H '+exit+' M '+entry+' '+top+' H '+xx+' V '+yy}
  else path='M '+x+' '+y+' V '+top+' H '+xx+' V '+yy}
  if(interactive)out+='<path class="drag-hit" data-mark="'+index+'" d="'+path+'" stroke="transparent" stroke-width="16" fill="none" pointer-events="stroke"/>';
- out+='<path pointer-events="none" d="'+path+'" stroke="'+color+'" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"/><circle cx="'+xx+'" cy="'+yy+'" r="3" fill="'+color+'"/>';
+ out+='<path pointer-events="none" d="'+path+'" stroke="'+color+'" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+(!round&&m.type==='outline'?'':'<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"/><circle cx="'+xx+'" cy="'+yy+'" r="3" fill="'+color+'"/>');
  });return out+'</svg>';
 }
 function terminalSVG(data,interactive=false){const d=normalizeDrawing(data),pts=[[70,65],[180,65],[290,65],[70,145],[180,145],[290,145]],names=['U1','V1','W1','W2','U2','V2'];let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" class="terminal-svg" role="img" aria-label="Tabliczka zaciskowa"><rect width="360" height="210" rx="12" fill="#f4f6fa"/><rect x="28" y="25" width="304" height="160" rx="12" fill="#dce4ef" stroke="#64748b"/>';
