@@ -1,5 +1,5 @@
-const CACHE='nawoje-v2.0.3-editor';
-const FILES=['./','./index.html','./style-203.css','./app-203.js','./editor-203.js','./config.js','./manifest.json','./icon-192.png','./icon-512.png'];
+const CACHE='nawoje-v2.0.5-editor';
+const FILES=['./','./index.html','./style-205.css','./app-205.js','./editor-205.js','./config.js','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nawoje-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
