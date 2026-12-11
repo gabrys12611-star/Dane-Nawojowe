@@ -79,3 +79,9 @@ body{min-height:100vh;background:radial-gradient(ellipse at 85% 0%,var(--workspa
 .drawing-canvas.drawing-zoom svg{width:180%;max-height:none;min-width:720px}.drawing-canvas svg[data-view=flat]{min-width:720px}.drawing-editor hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 .drawing-canvas .drag-hit{pointer-events:none}.drawing-canvas .drag-mode .drag-hit{pointer-events:stroke;cursor:grab;touch-action:none}.drawing-canvas .drag-mode .drag-hit:active{cursor:grabbing}
 .drawing-canvas .recolor-mode .drag-hit{pointer-events:stroke;cursor:crosshair;touch-action:manipulation}
+
+/* 2.0.8: dopasowanie całego rysunku do pola, bez zmiany geometrii */
+.drawing-canvas:not(.drawing-zoom) svg[data-view]{width:100%;min-width:0;max-width:100%;height:min(56vh,480px);max-height:480px;margin:auto;display:block}
+.drawing-canvas.drawing-zoom{max-height:70vh;overflow:auto}
+.drawing-canvas.drawing-zoom svg[data-view]{width:180%;min-width:720px;max-width:none;height:auto;max-height:none}
+@media(max-width:600px){.drawing-canvas:not(.drawing-zoom) svg[data-view]{height:min(48vh,340px)}}
