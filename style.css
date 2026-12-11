@@ -18,3 +18,13 @@
 .spec-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.spec-photos>div{border:1px solid var(--line);padding:12px;text-align:center}.spec-placeholder{color:var(--muted);font-size:12px;margin:20px 0}.spec-photos img.photo{max-width:100%;margin:4px;max-height:180px}.spec-footer{display:flex;flex-direction:column;gap:5px;border-top:2px solid var(--accent);padding-top:12px;font-size:11px;color:var(--muted)}.spec-actions{max-width:900px;margin:0 auto 15px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.spec-actions #back{margin-right:auto}
 @media(max-width:600px){.spec-card{padding:16px 12px}.spec-title{font-size:14px}.spec-subtitle{font-size:11px}.spec-symbol{width:42px;height:42px}.spec-identity h1{font-size:25px}.spec-section h2{font-size:11px;letter-spacing:0}.spec-table th,.spec-table td{padding:7px 6px;font-size:12px}.spec-pair strong{font-size:20px}.spec-actions{justify-content:flex-start}.spec-actions #back{margin-right:0}.spec-photos{grid-template-columns:1fr}}
 @media print{.spec-card{max-width:none;margin:0;padding:0;box-shadow:none;border:0;background:#fff;color:#142b39;--fg:#142b39;--muted:#475569;--line:#cbd5e1;--bg:#edf3f7;--accent:#123b55;print-color-adjust:exact;-webkit-print-color-adjust:exact}.spec-header{padding-bottom:10px}.spec-identity{padding:10px 0}.spec-identity h1{font-size:25px}.spec-section{margin-bottom:10px;break-inside:avoid}.spec-section h2{padding:6px 10px;font-size:11px}.spec-table th,.spec-table td{padding:4px 8px;font-size:11px}.spec-pair{padding:7px 10px}.spec-pair strong{font-size:19px}.spec-photos{grid-template-columns:repeat(2,1fr)}.spec-photos img.photo{max-height:110px}.spec-notes{min-height:24px;padding:6px}.spec-placeholder{margin:6px 0}.spec-footer{font-size:10px}}
+
+/* Kalkulator średnicy 1.4 */
+.wire-panel{padding:20px 0;border-top:1px solid var(--line);margin-top:12px}
+.wire-panel h2{color:var(--fg);font-size:19px;margin:0 0 20px}
+.wire-result{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:22px;margin:12px 0;overflow-wrap:anywhere}
+.wire-result-label{font-size:13px;color:var(--muted)}
+.wire-result-value{font-size:36px;font-weight:800;line-height:1.2;color:var(--accent);margin:14px 0}
+.wire-result p{font-size:14px;margin:12px 0 0;line-height:1.6}
+.wire-note{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:600px){.wire-result{padding:16px}.wire-result-value{font-size:30px}}
