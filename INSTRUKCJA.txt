@@ -1,17 +1,28 @@
-Dane Nawojowe 2.1.5 – automatyczne wypełnianie karty przezwojenia
+Dane Nawojowe 2.2.0 – Kreator schematów PRO
 
-Wypakuj ZIP i wgraj do głównego katalogu repozytorium:
-index.html, app-215.js, editor-213.js, style-215.css, sw.js.
+Wypakuj ZIP i wgraj do głównego katalogu istniejącego repozytorium:
+index.html, app-220.js, editor-220.js, style-220.css, sw.js.
 Nadpisz index.html i sw.js. Pozostaw config.js, manifest.json i ikony.
-Nie trzeba wykonywać SQL.
+Nie trzeba wykonywać SQL. Odśwież aplikację po publikacji.
 
-Wybierz silnik z bazy. Dane znamionowe, nawojowe, łożyska, pary
-drutu i zwojów uzwojenia głównego i rozruchowego oraz uwagi
-pojawią się pod listą. Brakujące dane pozostaną puste.
-Edycja dotyczy tylko karty przezwojenia – nie zmienia bazy silników.
-Pod kartą znajdują się jak dotąd daty, kreator i notatki.
-Zapis zachowuje dane karty oraz rysunek. Istniejące karty zachowują
-swoje zapisane dane; przy zmianie silnika pobierane są dane nowego.
+Nowości:
+- Siatka: pokazuje linie pomocnicze (nie są częścią eksportu).
+- Przyciąganie: ręczne punkty przyciągane do pobliskich końców
+  ręcznych linii i punktów żłobków; z włączoną siatką także do siatki.
+- Poziom / pion: wymusza poziomy albo pionowy kierunek odcinka.
+- Zaznaczanie grup: zaznacz pozycje z listy, ustaw przesunięcie
+  w żłobkach i wybierz Przesuń grupę lub Kopiuj grupę z przesunięciem.
+  Przesunięcie pionowe dotyczy ręcznych elementów; nie cewek.
+- Biblioteka szablonów: wpisz nazwę i zapisz rysunek, potem wybierz
+  go w kolejnej karcie. Do 30 szablonów na koncie w danym urządzeniu.
+- Automatyczny szkic: rysunek zapisuje się lokalnie. Przy ponownym
+  otwarciu karty można odzyskać szkic albo go usunąć. Po zapisaniu
+  karty w bazie szkic jest usuwany. Osobno dla konta i karty.
+- Pełny ekran: tryb roboczy z większą przestrzenią. Zamknij przyciskiem
+  lub klawiszem Escape.
 
-Testy programowe wypełniania, zapisu i kreatora przeszły. Wygląd i
-zapis w docelowej bazie wymagają sprawdzenia po aktualizacji.
+Szablony i szkice lokalne nie synchronizują się automatycznie między
+telefonem a komputerem; zapisane karty nadal korzystają z Supabase.
+Kreator nie weryfikuje poprawności elektrycznej. Testy symulujące
+rysowanie, zapisy, szablony, grupy i odzyskiwanie szkicu przeszły.
+Nie sprawdzono faktycznego wyglądu i działania na urządzeniu użytkownika.
