@@ -1,19 +1,18 @@
-Dane Nawojowe 2.1.2 – poprawka rysowania i mniejszy schemat
+Dane Nawojowe 2.1.3 – przybliżanie żłobków podczas rysowania
 
-Wypakuj ZIP. Wgraj do głównego katalogu repozytorium:
-index.html, editor-212.js, style-212.css, sw.js.
+Wypakuj ZIP i wgraj do głównego katalogu istniejącego repozytorium:
+index.html, editor-213.js, style-213.css, sw.js.
 Nadpisz index.html i sw.js. Pozostaw app-210.js, config.js, manifest.json
-i ikony bez zmian. Nie trzeba wykonywać SQL.
-Po publikacji odśwież aplikację i sprawdź numer 2.1.2 w nagłówku.
+i ikony bez zmian. Nie trzeba wykonywać SQL. Odśwież aplikację.
 
-Kliknij „Rysuj połączenia”. Przycisk zmieni kolor i pokaże „Rysowanie
-aktywne”. Kliknij początek i koniec odcinka albo przeciągnij myszką.
-Po pierwszym kliknięciu pojawi się żółty punkt i podgląd odcinka.
-„Anuluj punkt” przerywa rozpoczęty odcinek. Ustaw kolor przed rysowaniem.
-Schemat domyślnie ma maks. około 440 px wysokości na komputerze i
-325 px na telefonie, a „Powiększ rysunek” daje większe pole.
+Nad rysunkiem:
+• + / − lub suwak — skala od 100% do 600%.
+• Zbliż żłobki — przybliżenie i próba ustawienia środka widoku na żłobkach.
+• Przesuń widok — przeciągnij myszką lub palcem; nie rysuje linii.
+• Wróć do rysowania — kontynuuj rozpoczęty odcinek.
+• Dopasuj — powrót do małego podglądu.
+• Ctrl + rolka myszy nad rysunkiem — zmiana powiększenia.
+Powiększenie nie zmienia danych schematu ani zapisanych linii.
 
-Zachowano dane i geometrię dotychczasowych cewek oraz ręcznych linii.
-Test programowy symulujący kliknięcie i przeciąganie przeszedł.
-Nie sprawdzono w rzeczywistej przeglądarce ani docelowej bazie.
-Edytor służy do dokumentacji, nie do weryfikacji elektrycznej.
+Test symulujący obsługę skali, przesuwanie, zachowanie rozpoczętego
+odcinka i zapis przeszedł. Rzeczywistej przeglądarki telefonu nie testowano.
