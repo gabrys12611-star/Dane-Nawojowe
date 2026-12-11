@@ -20,11 +20,28 @@ function outlineSpan(a,b,n,direction='right'){
  if(direction==='left'&&span>0)span-=n;
  return span;
 }
-function decorativeCoilPath(x,xx,y,period,direction,half=105){
+// Przycinanie odcinków w płaszczyźnie rysunku, bez domykania na brzegu.
+function clipOutline(points,left,right,offset=0){
+ let out=[],last=null;
+ for(let i=1;i<points.length;i++){
+  let [x1,y1]=points[i-1], [x2,y2]=points[i];x1+=offset;x2+=offset;
+  const dx=x2-x1,dy=y2-y1;
+  let t0=0,t1=1;
+  if(dx===0){if(x1<left||x1>right){last=null;continue}}
+  else {let u=(left-x1)/dx,v=(right-x1)/dx;t0=Math.max(0,Math.min(u,v));t1=Math.min(1,Math.max(u,v));if(t0>t1){last=null;continue}}
+  let p=[Math.max(left,Math.min(right,x1+dx*t0)),y1+dy*t0],q=[Math.max(left,Math.min(right,x1+dx*t1)),y1+dy*t1];
+  if(Math.hypot(p[0]-q[0],p[1]-q[1])<1e-8)continue;
+  if(!last||Math.hypot(p[0]-last[0],p[1]-last[1])>1e-7)out.push('M '+p.join(' '));
+  out.push('L '+q.join(' '));last=q;
+ }
+ return out.join(' ');
+}
+function decorativeCoilPath(x,xx,y,period,direction,half=105,left=0){
  const wrap=direction==='right'&&xx<x?1:direction==='left'&&xx>x?-1:0;
  const end=xx+wrap*period,mid=(x+end)/2,depth=Math.abs(end-x)/2;
- const shape=(offset)=>'M '+(x+offset)+' '+(y-half)+' L '+(mid+offset)+' '+(y-half-depth)+' L '+(end+offset)+' '+(y-half)+' V '+(y+half)+' L '+(mid+offset)+' '+(y+half+depth)+' L '+(x+offset)+' '+(y+half)+' Z';
- return shape(0)+(wrap?' '+shape(-wrap*period):'');
+ const pts=[[x,y-half],[mid,y-half-depth],[end,y-half],[end,y+half],[mid,y+half+depth],[x,y+half],[x,y-half]];
+ const right=left+period;
+ return clipOutline(pts,left,right)+(wrap?' '+clipOutline(pts,left,right,-wrap*period):'');
 }
 function drawingSVG(data,view='flat',interactive=false){
  const d=normalizeDrawing(data),n=d.slots,round=view==='round',lanes=drawingLanes(d),hasOutline=d.marks.some(m=>m.type==='outline'),half=hasOutline?105:35,w=round?480:Math.max(720,n*30+40),step=(w-40)/(n-1),period=step*n;
@@ -32,7 +49,7 @@ function drawingSVG(data,view='flat',interactive=false){
  const depth=hasOutline?Math.max(0,...depths):0,baseY=Math.max(200,half+depth+20,55+lanes.top*12),h=round?480:Math.max(460,baseY+half+depth+105+lanes.bottom*12);
  const xy=i=>round?[240+145*Math.sin((i-1)*2*Math.PI/n),240-145*Math.cos((i-1)*2*Math.PI/n)]:[20+(i-1)*step,baseY];
  const point=i=>xy(i).map(x=>x.toFixed(2)).join(' ');
- let out='<svg xmlns="http://www.w3.org/2000/svg" class="winding-svg" data-view="'+view+'" viewBox="0 0 '+w+' '+h+'" style="background:white" role="img" aria-label="'+(round?'Przekrój stojana':'Schemat rozwinięty')+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>';
+ let out='<svg xmlns="http://www.w3.org/2000/svg" class="winding-svg" data-view="'+view+'" viewBox="0 0 '+w+' '+h+'" style="background:white;overflow:hidden" role="img" aria-label="'+(round?'Przekrój stojana':'Schemat rozwinięty')+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/>';
  if(round)out+='<circle cx="240" cy="240" r="177" fill="#e1e7ef" stroke="#64748b"/><circle cx="240" cy="240" r="124" fill="#fff" stroke="#64748b"/>';
  for(let i=1;i<=n;i++){let [x,y]=xy(i),a=(i-1)*2*Math.PI/n,tx=round?240+196*Math.sin(a):x,ty=round?240-196*Math.cos(a)+4:hasOutline?baseY+half+depth+22:baseY+60;
  out+='<g '+(interactive?'data-slot="'+i+'"':'')+'><rect x="'+(x-(round?Math.min(8,365/n):7))+'" y="'+(y-(round?12:hasOutline?half:12))+'" width="'+(round?Math.min(16,730/n):14)+'" height="'+(round?24:hasOutline?2*half:48)+'" rx="3" fill="#f2f5fa" fill-opacity="'+(hasOutline&&!round?.22:1)+'" stroke="#64748b" '+(round?'transform="rotate('+((i-1)*360/n)+' '+x+' '+y+')"':'')+'/><text x="'+tx+'" y="'+ty+'" fill="#334155" text-anchor="middle" font-size="'+(round&&n>48?8:12)+'">'+i+'</text></g>'}
@@ -40,7 +57,7 @@ function drawingSVG(data,view='flat',interactive=false){
  if(m.type==='label'){out+='<text x="'+x+'" y="'+(y-17)+'" fill="'+color+'" font-size="12" font-weight="bold" text-anchor="middle">'+esc(String(m.text||'').slice(0,40))+'</text>';return}
  if(!Number.isInteger(b)||b<1||b>n||a===b)return;let [xx,yy]=xy(b),path;
  if(round)path='M '+point(a)+' Q 240 240 '+point(b);
- else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,period,m.direction||'right',half);
+ else if(m.type==='outline')path=decorativeCoilPath(x,xx,y,period,m.direction||'right',half,20-step/2);
  else if(m.type==='lower'){let level=baseY+half+depth+45+(lanes.result[index]||0)*12;path='M '+x+' '+(y+half)+' V '+level+' H '+xx+' V '+(yy+half)}
  else if(m.type==='line')path='M '+point(a)+' L '+point(b);
  else {let top=m.side==='bottom'?baseY+85+(lanes.result[index]||0)*12:baseY-40-(lanes.result[index]||0)*12;

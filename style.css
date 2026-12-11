@@ -85,3 +85,5 @@ body{min-height:100vh;background:radial-gradient(ellipse at 85% 0%,var(--workspa
 .drawing-canvas.drawing-zoom{max-height:70vh;overflow:auto}
 .drawing-canvas.drawing-zoom svg[data-view]{width:180%;min-width:720px;max-width:none;height:auto;max-height:none}
 @media(max-width:600px){.drawing-canvas:not(.drawing-zoom) svg[data-view]{height:min(48vh,340px)}}
+/* 2.0.9: obrysy zawijane ograniczone do obszaru SVG */
+.drawing-canvas svg[data-view],.drawing-doc .winding-svg{overflow:hidden}
