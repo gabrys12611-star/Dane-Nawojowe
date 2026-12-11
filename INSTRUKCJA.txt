@@ -1,21 +1,19 @@
-Dane Nawojowe 2.1.1 – rysowanie połączeń
-Aktualizacja dla wersji 2.1.0.
+Dane Nawojowe 2.1.2 – poprawka rysowania i mniejszy schemat
 
-Wypakuj ZIP i wgraj do głównego katalogu istniejącego repozytorium:
-index.html, editor-211.js, style-211.css, sw.js.
-Nadpisz index.html i sw.js. Pozostałe pliki, w tym app-210.js, config.js,
-manifest.json i ikony, zostaw bez zmian. Nie trzeba wykonywać SQL.
-Po opublikowaniu odśwież aplikację.
+Wypakuj ZIP. Wgraj do głównego katalogu repozytorium:
+index.html, editor-212.js, style-212.css, sw.js.
+Nadpisz index.html i sw.js. Pozostaw app-210.js, config.js, manifest.json
+i ikony bez zmian. Nie trzeba wykonywać SQL.
+Po publikacji odśwież aplikację i sprawdź numer 2.1.2 w nagłówku.
 
-W edytorze wybierz Schemat rozwinięty, następnie Rysuj połączenia.
-Wybierz kolor, kliknij początek oraz koniec odcinka. Kolejnymi odcinkami
-możesz utworzyć dowolny przebieg. Narzędzie Oznaczenie w dowolnym miejscu
-używa tekstu wpisanego w polu Opis oznaczenia. Gumka ręcznych połączeń
-usuwa tylko ręcznie dodane linie i etykiety. Cofnij/Ponów obejmują obie
-części rysunku. Wysokość pola można zmienić od 200 do 800 jednostek SVG.
-Zapis karty i eksport PNG obejmują ręcznie naniesione elementy.
+Kliknij „Rysuj połączenia”. Przycisk zmieni kolor i pokaże „Rysowanie
+aktywne”. Kliknij początek i koniec odcinka albo przeciągnij myszką.
+Po pierwszym kliknięciu pojawi się żółty punkt i podgląd odcinka.
+„Anuluj punkt” przerywa rozpoczęty odcinek. Ustaw kolor przed rysowaniem.
+Schemat domyślnie ma maks. około 440 px wysokości na komputerze i
+325 px na telefonie, a „Powiększ rysunek” daje większe pole.
 
-To edytor dokumentacyjny, nie narzędzie obliczające lub weryfikujące
-poprawność połączeń elektrycznych. Testy programowe geometrii i zapisu
-JSON przeszły; działania interfejsu w realnej przeglądarce i zapisu w
-docelowej bazie nie potwierdzono.
+Zachowano dane i geometrię dotychczasowych cewek oraz ręcznych linii.
+Test programowy symulujący kliknięcie i przeciąganie przeszedł.
+Nie sprawdzono w rzeczywistej przeglądarce ani docelowej bazie.
+Edytor służy do dokumentacji, nie do weryfikacji elektrycznej.
