@@ -1,0 +1,21 @@
+Dane Nawojowe 2.1.1 – rysowanie połączeń
+Aktualizacja dla wersji 2.1.0.
+
+Wypakuj ZIP i wgraj do głównego katalogu istniejącego repozytorium:
+index.html, editor-211.js, style-211.css, sw.js.
+Nadpisz index.html i sw.js. Pozostałe pliki, w tym app-210.js, config.js,
+manifest.json i ikony, zostaw bez zmian. Nie trzeba wykonywać SQL.
+Po opublikowaniu odśwież aplikację.
+
+W edytorze wybierz Schemat rozwinięty, następnie Rysuj połączenia.
+Wybierz kolor, kliknij początek oraz koniec odcinka. Kolejnymi odcinkami
+możesz utworzyć dowolny przebieg. Narzędzie Oznaczenie w dowolnym miejscu
+używa tekstu wpisanego w polu Opis oznaczenia. Gumka ręcznych połączeń
+usuwa tylko ręcznie dodane linie i etykiety. Cofnij/Ponów obejmują obie
+części rysunku. Wysokość pola można zmienić od 200 do 800 jednostek SVG.
+Zapis karty i eksport PNG obejmują ręcznie naniesione elementy.
+
+To edytor dokumentacyjny, nie narzędzie obliczające lub weryfikujące
+poprawność połączeń elektrycznych. Testy programowe geometrii i zapisu
+JSON przeszły; działania interfejsu w realnej przeglądarce i zapisu w
+docelowej bazie nie potwierdzono.
