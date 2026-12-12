@@ -1,0 +1,43 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b55"><title>Instalacja • Dane Nawojowe Silników Elektrycznych</title>
+<script>
+let pending,done=matchMedia('(display-mode: standalone)').matches||navigator.standalone,choice
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pending=e;refresh()})
+window.addEventListener('appinstalled',()=>{done=true;pending=null;refresh()})
+function refresh(){
+ if(!document.getElementById('status'))return
+ document.getElementById('install').hidden=done||!pending||!choice
+ document.getElementById('status').textContent=done?'Aplikacja jest już zainstalowana.':pending&&choice?'Potwierdź instalację w oknie przeglądarki.':''
+}
+</script>
+<link rel="manifest" href="./manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4f7;color:#123b55;font:16px/1.5 system-ui}main{max-width:570px;margin:5vh auto;padding:20px}article{background:white;border-radius:22px;box-shadow:0 12px 40px #133b5512;overflow:hidden}header{background:#123b55;color:white;padding:24px}small{color:#8ce4d9;font-weight:700;letter-spacing:2px}h1{font-size:clamp(21px,5vw,28px);line-height:1.2;margin:10px 0 0}section{padding:20px}h2{font-size:18px;margin:0 0 16px}div{display:flex;gap:12px}button{background:white;color:inherit;border:1px solid #bdd0da;border-radius:14px;padding:14px 6px;font:inherit;font-weight:650;cursor:pointer;width:100%}svg{display:block;width:40px;height:40px;margin:0 auto 8px;fill:none;stroke:currentColor;stroke-width:1.6}button[aria-pressed=true],button:hover{background:#e7f8f6;color:#056964;border-color:#067d78}#install{background:#087873;color:white;margin-top:16px}footer{border-top:1px solid #dae7ed;padding:18px;text-align:center}a{display:block;color:#076b71;margin-top:14px}p{margin:14px 0}p:empty{margin:0}input{width:100%;padding:10px}
+</style>
+<main><article><header><small>INSTALACJA · 2.2.0</small><h1>Dane Nawojowe Silników Elektrycznych</h1></header>
+<section><h2>Gdzie chcesz zainstalować aplikację?</h2>
+<div><button id="phone" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M13 5h6M14 26h4"/></svg>Telefon</button>
+<button id="pc" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="2"/><path d="M16 23v5M9 28h14M2 19h28"/></svg>Komputer</button></div>
+<button id="install" hidden>Zainstaluj aplikację</button><p id="status" role="status"></p>
+<aside id="mobile" hidden><p><b>Android</b> • Otwórz link w Chrome. Jeśli korzystasz z Messengera, skopiuj link i wklej go w Chrome.</p><p>W menu ⋮ wybierz „Dodaj do ekranu głównego”, a następnie „Zainstaluj”, jeśli jest dostępne.</p><p><b>iPhone</b> • W Safari wybierz „Udostępnij” → „Do ekranu początkowego”. Jeśli widzisz „Otwórz jako aplikację”, włącz tę opcję i stuknij „Dodaj”.</p></aside>
+<aside id="desktop" hidden><p><b>Chrome lub Edge</b> • Otwórz ten link na komputerze. Kliknij ikonę instalacji po prawej stronie paska adresu i potwierdź.</p><p>Jeśli ikony nie ma, poszukaj opcji instalacji w menu przeglądarki w sekcji „Aplikacje” lub „Przesyłaj, zapisuj i udostępniaj”.</p></aside></section>
+<footer><button id="share">Udostępnij link znajomym</button><p id="result" role="status"></p><input hidden readonly aria-label="Link do skopiowania"><a href="./">Przejdź do aplikacji</a></footer></article></main>
+<script>
+const el=id=>document.getElementById(id)
+for(const id of ['phone','pc'])el(id).onclick=()=>{
+ choice=id
+ for(const key of ['phone','pc'])el(key).setAttribute('aria-pressed',String(key===id))
+ el('mobile').hidden=id!=='phone';el('desktop').hidden=id!=='pc';refresh()
+}
+el('install').onclick=async()=>{
+ const e=pending;if(!e)return
+ pending=null;refresh()
+ try{await e.prompt();if((await e.userChoice).outcome==='accepted'&&!done)el('status').textContent='Zaakceptowano instalację.'}catch{el('status').textContent='Skorzystaj z instrukcji poniżej.'}
+}
+el('share').onclick=async()=>{
+ const url=new URL('instalacja.html',location.href).href
+ try{if(navigator.share){await navigator.share({title:document.title,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);el('result').textContent='Link skopiowany.'}catch{const input=document.querySelector('input');input.hidden=false;input.value=url;input.select();el('result').textContent='Skopiuj zaznaczony link.'}
+}
+refresh()
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+</script></html>

@@ -1,28 +1,5 @@
-Dane Nawojowe 2.2.0 – Kreator schematów PRO
-
-Wypakuj ZIP i wgraj do głównego katalogu istniejącego repozytorium:
-index.html, app-220.js, editor-220.js, style-220.css, sw.js.
-Nadpisz index.html i sw.js. Pozostaw config.js, manifest.json i ikony.
-Nie trzeba wykonywać SQL. Odśwież aplikację po publikacji.
-
-Nowości:
-- Siatka: pokazuje linie pomocnicze (nie są częścią eksportu).
-- Przyciąganie: ręczne punkty przyciągane do pobliskich końców
-  ręcznych linii i punktów żłobków; z włączoną siatką także do siatki.
-- Poziom / pion: wymusza poziomy albo pionowy kierunek odcinka.
-- Zaznaczanie grup: zaznacz pozycje z listy, ustaw przesunięcie
-  w żłobkach i wybierz Przesuń grupę lub Kopiuj grupę z przesunięciem.
-  Przesunięcie pionowe dotyczy ręcznych elementów; nie cewek.
-- Biblioteka szablonów: wpisz nazwę i zapisz rysunek, potem wybierz
-  go w kolejnej karcie. Do 30 szablonów na koncie w danym urządzeniu.
-- Automatyczny szkic: rysunek zapisuje się lokalnie. Przy ponownym
-  otwarciu karty można odzyskać szkic albo go usunąć. Po zapisaniu
-  karty w bazie szkic jest usuwany. Osobno dla konta i karty.
-- Pełny ekran: tryb roboczy z większą przestrzenią. Zamknij przyciskiem
-  lub klawiszem Escape.
-
-Szablony i szkice lokalne nie synchronizują się automatycznie między
-telefonem a komputerem; zapisane karty nadal korzystają z Supabase.
-Kreator nie weryfikuje poprawności elektrycznej. Testy symulujące
-rysowanie, zapisy, szablony, grupy i odzyskiwanie szkicu przeszły.
-Nie sprawdzono faktycznego wyglądu i działania na urządzeniu użytkownika.
+Dane Nawojowe Silników Elektrycznych 2.2.0
+Rozpakuj ZIP. W repozytorium Dane-Nawojowe wgraj do katalogu głównego pliki index.html, app-220.js, editor-220.js, style-220.css, sw.js i instalacja.html. Zatwierdź przez Commit changes.
+Zachowaj dotychczasowe config.js, manifest.json i ikony. Nie trzeba zmieniać Supabase.
+Po publikacji otwórz https://gabrys12611-star.github.io/Dane-Nawojowe/instalacja.html
+Sprawdź, czy po instalacji ikona otwiera aplikację. W manifest.json start_url powinien prowadzić do ./ lub ./index.html.
