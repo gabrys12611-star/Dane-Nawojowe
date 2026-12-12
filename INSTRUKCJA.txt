@@ -1,5 +1,8 @@
-Dane Nawojowe Silników Elektrycznych 2.2.0
-Rozpakuj ZIP. W repozytorium Dane-Nawojowe wgraj do katalogu głównego pliki index.html, app-220.js, editor-220.js, style-220.css, sw.js i instalacja.html. Zatwierdź przez Commit changes.
-Zachowaj dotychczasowe config.js, manifest.json i ikony. Nie trzeba zmieniać Supabase.
-Po publikacji otwórz https://gabrys12611-star.github.io/Dane-Nawojowe/instalacja.html
-Sprawdź, czy po instalacji ikona otwiera aplikację. W manifest.json start_url powinien prowadzić do ./ lub ./index.html.
+Dane Nawojowe Silników Elektrycznych 2.2.2
+1. W Supabase projektu Dane Nawojowe otwórz SQL Editor → New query. Wklej cały Gosc.sql i wybierz Run. Skrypt udostępnia publicznie dane techniczne obecnych i przyszłych silników, Aum i luzowników. Dane można kopiować. Sprawdź, czy pola techniczne nie zawierają prywatnych informacji. Skrypt odbiera roli anon bezpośrednie prawa do records i profiles. Inne aplikacje korzystające z tych tabel bez logowania mogą utracić dostęp.
+2. W GitHub otwórz repozytorium Dane-Nawojowe → Add file → Upload files. Do głównego katalogu wgraj razem index.html, app-222.js, editor-220.js, style-220.css, instalacja.html i sw.js. Wybierz Commit changes. Zachowaj config.js, manifest.json i ikony.
+3. Po publikacji otwórz https://gabrys12611-star.github.io/Dane-Nawojowe/ w karcie incognito. Wybierz Kontynuuj jako gość. Sprawdź trzy katalogi i wyszukiwanie. Rozwiń wpis, aby zobaczyć szczegóły. Sprawdź powrót do logowania i zwykłe konto.
+4. Adres instalacji dla znajomych https://gabrys12611-star.github.io/Dane-Nawojowe/instalacja.html
+Szkic i szablony są wspólne dla gości w tej samej przeglądarce.
+Aby wyłączyć publiczny katalog, w SQL Editor wykonaj
+REVOKE EXECUTE ON FUNCTION public.nawoje_guest_222(text,integer) FROM anon;
