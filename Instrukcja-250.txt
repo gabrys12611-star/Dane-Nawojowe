@@ -1,0 +1,16 @@
+Dane Nawojowe Silników Elektrycznych 2.5.0 • Wirniki PRO
+
+Aktualizacja z 2.4.0
+Rozpakuj ZIP. W repozytorium Dane-Nawojowe wybierz Add file → Upload files. Do głównego katalogu wgraj razem index.html, instalacja.html, sw.js, rotor-250.js, app-237.js, editor-220.js i style-220.css. Zatwierdź przez Commit changes. Zachowaj config.js, manifest.json i ikony. Nie trzeba uruchamiać kolejnego SQL. Dla synchronizacji pozostaje dotychczasowa konfiguracja 2.4.0. Nie czyść danych przeglądarki. Na obu urządzeniach sprawdź wersję przed edycją nowych projektów.
+
+Otwórz Więcej → Rysunek wirnika. Moduł gościa jest dostępny przez Wirniki.
+1. Wzory zawierają trzy edytowalne przykłady. Zapisz bieżący rysunek przed wczytaniem wzoru.
+2. Łożyska. Wybierz czop, korpus, pierścień lub prostokąt. Wpisz np. 6205. Sprawdź d × D × B w mm. Podaj odległość lewej krawędzi łożyska od lewej krawędzi wybranej części i naciśnij Wstaw na wał. W tym samym panelu możesz zdjąć łożysko. Sprawdzane są podstawowe wymiary, bez tolerancji, obciążeń ani warunków pracy.
+3. Detale wału. Otwór osiowy, faza 45° i oznaczenie gwintu dotyczą wybranej części. Dla rowka umieszczonego w obrębie tej części wpisz jego głębokość i zatwierdź. W starszych projektach głębokość może wymagać uzupełnienia. Przed zmianą średnicy może być konieczne zdjęcie łożyska.
+4. Przekroje. Wybierz Wyznacz oba albo konkretną część i literę A lub B. Puste pole oznacza środek pierwszego rowka lub środek części. Odległość wpisana w mm jest liczona od lewego końca wybranej części. Przekrój uwzględnia pierwszy rowek w danym miejscu. Obrys łożyska na przekroju zaznaczono linią przerywaną. Przekroje i tabela detali trafiają do PDF i nowych załączników karty. SVG zawiera sam rysunek.
+5. Obróć w 3D. Przeciągaj palcem. Możesz cofać i ponawiać zmiany. Widok jest ilustracyjny. Łożyska, gwinty, otwory i rowki są uproszczone. Rowek 3D najlepiej widać na prostym odcinku poza łożyskiem i fazą. Zweryfikuj rysunek, opisy i wymiary przed wykorzystaniem. Model nie jest dokumentacją wykonawczą.
+6. Zapisz projekt pod nazwą. Rysunki i synchronizacja działają jak w wersji 2.4.0. Podgląd HTML korzysta z osobnych danych.
+
+Źródło wymiarów nominalnych 54 oznaczeń łożysk z serii 60, 62 i 63
+NSK Industrial Motor Bearings
+https://www.nsk.com/content/dam/nsk/am/en_us/documents/bearings-americas/Industrial-Motor-Bearings.pdf
