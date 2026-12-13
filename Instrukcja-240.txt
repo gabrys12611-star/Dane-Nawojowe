@@ -1,0 +1,19 @@
+Dane Nawojowe Silników Elektrycznych 2.4.0 • Wirniki PRO
+
+PODGLĄD
+Wirniki-PRO-240.html otwiera przykładowy wirnik 176 mm. To samodzielny podgląd z osobnymi zapisami, bez dostępu do Supabase. Spróbuj przycisku „Obróć w 3D” i przeciągnij palcem.
+
+WDROŻENIE
+1. W projekcie Supabase aplikacji Dane Nawojowe otwórz SQL Editor → New query. Wklej cały plik Wirniki-240.sql i naciśnij Run. Tworzy tabelę rotor_folders_240 z dostępem dla właściciela zalogowanego na niezablokowanym koncie. Wymaga dotychczasowej tabeli profiles z id oraz blocked. Bez SQL pozostałe funkcje działają lokalnie.
+2. Rozpakuj ZIP. W repozytorium Dane-Nawojowe wybierz Add file → Upload files. Wgraj do katalogu głównego razem index.html, app-237.js, editor-220.js, rotor-240.js, style-220.css, instalacja.html i sw.js. Zatwierdź przez Commit changes. Zachowaj config.js, manifest.json i ikony. Nie wgrywaj pliku SQL do GitHub Pages.
+3. Po publikacji sprawdź numer 2.4.0. Otwórz Więcej → Rysunek wirnika. Zaloguj się na to samo konto na obu urządzeniach. Na pierwszym wejdź w Moje rysunki, poczekaj na Zsynchronizowano. Na drugim wybierz Synchronizuj. Sprawdź najpierw projekt próbny. Nie usuwaj danych przeglądarki.
+
+KREATOR
+• Łącz końce przyciąga sąsiednie krawędzie podczas dodawania lub przesuwania. Wstaw część blisko końca wału. „Połącz bryły” porządkuje wszystkie bryły od lewej do prawej i usuwa przerwy. Możesz cofnąć operację. Sprawdź własne opisy i pomiary.
+• Długość całkowita to odległość między skrajnymi końcami z uwzględnieniem przerw. Auto wymiary obejmują długości i średnice brył oraz długość rowka. Przy gęstych rysunkach sprawdź nakładanie opisów. Funkcję można wyłączyć. Widok 2D wraz z aktywnymi wymiarami trafia do SVG, PDF i nowej kopii na karcie.
+• W 3D przeciągnij palcem, skorzystaj z + i − lub zresetuj widok. Zmieniaj wartości w tabeli. Model pokazuje zewnętrzne powierzchnie obrotowe. Prostokąt oznacza walec. Rowki, otwory, odręczne kreski, przekroje i napisy pozostają w 2D. To wizualizacja poglądowa.
+• Nadaj nazwę i wybierz Zapisz. Folder zawiera miniatury. Wyszukiwanie i zmiana nazwy działają jak wcześniej.
+
+SYNCHRONIZACJA
+Obejmuje zapisane projekty wirników z obecnego konta (także starsze z kreatora od 2.3.1). Goście mają wspólne zapisy lokalne w tej przeglądarce. Logowanie nie przenosi projektów gościa. Dotychczasowe kopie rysunków w kartach pozostają bez zmian.
+Synchronizacja uruchamia się po otwarciu kreatora, wejściu w folder i po zapisaniu zmian. W razie braku internetu spróbuj ponownie przyciskiem Synchronizuj. W drugim otwartym oknie użyj Synchronizuj, aby pobrać zmiany. Otwarty rysunek pozostaje bez zmian do ponownego wczytania. Przy konflikcie sprawdź dodatkową pozycję z dopiskiem „kopia”. Usunięcie projektu jest synchronizowane. Zapis jest ograniczony dostępną pamięcią przeglądarki i limitem żądania Supabase.
