@@ -1,0 +1,7 @@
+Dane Nawojowe Silników Elektrycznych 2.5.1
+Kreator schematów PRO – przekrój 3D stojana
+
+Przy aktualizacji z 2.5.0 rozpakuj ZIP i wgraj do katalogu głównego repozytorium Dane-Nawojowe pliki index.html, editor-251.js, sw.js i instalacja.html. Możesz wgrać też dołączone niezmienione pliki app-237.js, rotor-250.js i style-220.css. Zachowaj config.js, manifest.json i ikony. Nie ma zmian SQL.
+Po publikacji sprawdź numer 2.5.1. Otwórz Kreator schematów lub edycję karty przezwojeń. Ustaw liczbę żłobków, fazę, narzędzie Kształt cewki lub Cewka oraz kierunek. Wskaż dwa żłobki. Podgląd 3D znajduje się pod numerami żłobków. Przycisk Przekrój 3D przenosi do niego.
+Przeciągaj palcem. Odsłoń uzwojenie ukrywa ćwiartkę rdzenia, pozostawiając cewki. Od czoła pokazuje cały stojan. U, V, W i N filtrują fazy wyłącznie w podglądzie. Zapisz PNG zachowuje bieżący widok. Poprzedni eksport 2D działa oddzielnie.
+Model odtwarza wskazane pary żłobków, kierunek oraz kolory cewek. Rozmiary, układ warstw, przebieg czół i grubość przewodów są poglądowe. Widok nie weryfikuje poprawności elektrycznej. Ręczne odcinki, linie dolne, opisy i zaciski są widoczne w 2D. Wcześniejsze rysunki złożone wyłącznie z linii trzeba opisać narzędziem cewki, aby pokazać uzwojenia w 3D.
